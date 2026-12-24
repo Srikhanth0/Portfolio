@@ -198,7 +198,7 @@ export function TestimonialCarousel({ className }: TestimonialCarouselProps) {
       </div>
 
       {/* Bottom navigation */}
-      <div className='flex justify-center items-center gap-6 mt-8'>
+      <div className={cn('flex justify-center items-center gap-6 mt-8', projectsData.length < 2 && 'hidden')}>
         {/* Previous */}
         <button
           onClick={handlePrevious}

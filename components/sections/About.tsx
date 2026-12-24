@@ -9,9 +9,17 @@ export default function AboutSection() {
   const { isMobile } = useDevice();
   const { ref: splineRef, dimensions: splineDimensions } = useDimensions();
 
+  // The Spline scene is a heavy page of its own: it starts once someone stops here, not while they scroll past.
   useEffect(() => {
-    setIsMounted(true);
-  }, []);
+    if (!splineRef.current) return;
+    let timer = 0;
+    const io = new IntersectionObserver(([e]) => {
+      clearTimeout(timer);
+      if (e.isIntersecting) timer = window.setTimeout(() => { setIsMounted(true); io.disconnect(); }, 900);
+    }, { threshold: 0.4 });
+    io.observe(splineRef.current);
+    return () => { clearTimeout(timer); io.disconnect(); };
+  }, [splineRef, isMobile]);
   return (
     <section id="about" className="relative w-full min-h-screen py-20 px-[clamp(16px,3vw,48px)] bg-[#121212] flex flex-col justify-center items-center">
 
@@ -26,13 +34,13 @@ export default function AboutSection() {
 
         {/* Left Column: Text Container */}
         <div className="flex-1 flex flex-col justify-center">
-          <div className="bg-[#1A1A1A]/80 backdrop-blur-sm rounded-[32px] p-8 md:p-24 shadow-sm border border-white/10 flex flex-col justify-center min-h-[300px]">
-            <div className="text-white/90 leading-relaxed space-y-4 font-light" style={{ fontFamily: 'var(--font-body)', fontSize: 'clamp(14px, 2vw, 20px)' }}>
+          <div className="bg-[#1A1A1A]/80 rounded-[32px] p-8 md:p-24 shadow-sm border border-white/10 flex flex-col justify-center min-h-[300px]">
+            <div className="text-white/90 leading-relaxed space-y-4 font-light" style={{ fontFamily: 'var(--font-body)', fontSize: 'clamp(16px, 2vw, 20px)' }}>
               <p>
-                I am a B.Tech graduate in Artificial Intelligence and Data Science with specialized expertise in Machine Learning, Python, and DevOps. Passionate about leveraging AI to solve real-world challenges, I have built and contributed to projects spanning intelligent automation, healthcare AI, geospatial analytics, computer vision, and immersive AR/VR applications.
+                I am an AI engineer who studied Artificial Intelligence and Data Science (B.Tech, 2022 to 2026). I work on LLM voice agents in production: how they speak, when they hand over to a person, and whether they did the right thing on the call.
               </p>
               <p>
-                My technical foundation combines data science, software engineering, and cloud-native development, enabling me to design scalable, efficient, and impactful solutions. I thrive in dynamic environments where innovation, continuous learning, and problem-solving drive meaningful results. With a strong commitment to emerging technologies and practical implementation, I aim to bridge the gap between cutting-edge AI research and real-world applications that create measurable value.
+                Most of that work is evaluation. I write the prompts that grade calls, check the grader against transcripts I read myself, and change the design when rewording stops helping. Outside work I built Prompt Studio, a workbench for testing voice prompts, and MedBot, a medical assistant that won Thinkfinity 2026.
               </p>
             </div>
           </div>
@@ -48,7 +56,6 @@ export default function AboutSection() {
               style={{
                 background: 'rgba(255,255,255,0.03)',
                 border: '1px solid rgba(255,255,255,0.08)',
-                backdropFilter: 'blur(12px)',
               }}
             >
               {/* Subtle hover glow overlay */}
@@ -78,13 +85,13 @@ export default function AboutSection() {
           </div>
         ) : (
           <div className="flex flex-col gap-4 w-full">
-            <div className="bg-[#1A1A1A]/80 backdrop-blur-sm rounded-[24px] p-6 border border-white/10 flex items-center justify-between">
+            <div className="bg-[#1A1A1A]/80 rounded-[24px] p-6 border border-white/10 flex items-center justify-between">
               <span className="text-white/90 font-medium">Internships</span>
-              <span className="text-white font-bold text-lg">Intern at two companies</span>
+              <span className="text-white font-bold text-lg">Three companies</span>
             </div>
-            <div className="bg-[#1A1A1A]/80 backdrop-blur-sm rounded-[24px] p-6 border border-white/10 flex items-center justify-between">
+            <div className="bg-[#1A1A1A]/80 rounded-[24px] p-6 border border-white/10 flex items-center justify-between">
               <span className="text-white/90 font-medium">Projects</span>
-              <span className="text-white font-bold text-lg">Projects +5</span>
+              <span className="text-white font-bold text-lg">5+</span>
             </div>
           </div>
         )}

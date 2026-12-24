@@ -1,33 +1,30 @@
-"use client";
-
-import { useRef } from "react";
-import { CtaCard } from "@/components/ui/cta-card";
+import Image from "next/image";
 import { experienceData } from "@/data/experience";
 
 export default function ExperienceSection() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
   return (
-    <section id="experience" className="relative w-full min-h-screen py-24 px-[clamp(16px,3vw,48px)] bg-[#121212] flex flex-col items-center">
-      <h2 className="text-white font-bold uppercase mb-16 text-center" style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2rem, 4vw, 3rem)' }}>
+    <section id="experience" className="relative w-full py-24 px-[clamp(16px,3vw,48px)] bg-[#121212] flex flex-col items-center">
+      <h2 className="text-white font-bold uppercase mb-10 md:mb-16 text-center" style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2rem, 4vw, 3rem)' }}>
         EXPERIENCE
       </h2>
-      
-      <div ref={containerRef} className="w-full max-w-[800px] flex flex-col gap-6">
-        {experienceData.map((exp, idx) => (
-          <div key={idx} className="exp-card">
-            <CtaCard
-              title={exp.period}
-              subtitle={<><span className="text-white/90">{exp.role}</span> <span className="text-white/50 text-lg font-light">@ {exp.company}</span></>}
-              description={exp.description}
-              imageSrc={exp.imageSrc}
-              imageAlt={exp.company}
-              buttonText={exp.ctaLabel}
-              ctaHref={exp.ctaHref}
-            />
-          </div>
+      <ol className="xp">
+        {experienceData.map((job) => (
+          <li key={job.company}>
+            <div className="xp-logo"><Image src={job.imageSrc} alt="" fill sizes="(max-width: 900px) 100vw, 300px" /></div>
+            <div>
+              <p className="xp-when">{job.period}</p>
+              <h3>{job.role}</h3>
+              <p className="xp-where">{job.company}</p>
+              <p className="xp-what">{job.description}</p>
+            </div>
+            <div className="xp-side">
+              {job.facts.length > 0 && <dl>{job.facts.map((f) => <div key={f.label}><dt>{f.value}</dt><dd>{f.label}</dd></div>)}</dl>}
+              <ul>{job.skills.map((s) => <li key={s}>{s}</li>)}</ul>
+              {job.ctaHref && <a href={job.ctaHref} target="_blank" rel="noopener noreferrer">{job.ctaLabel}</a>}
+            </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }

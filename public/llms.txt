@@ -1,0 +1,25 @@
+# Srikhanth
+
+> AI engineer in Chennai, India. Builds LLM voice agents in ten languages at Credgenics, and the evaluations that check whether they did the right thing on the call.
+
+Contact: srikhanth.m0@gmail.com
+
+## Case studies
+
+- [LLM as a judge for voice agent calls](https://www.srikhanth.dev/case-studies/evaluation): why a judge with correct notes still gave wrong grades, and what fixed it
+- [Voice bot to human handoff](https://www.srikhanth.dev/case-studies/human-transfer): when a bot should hand over, and recording why it did
+- [Voice agent observability](https://www.srikhanth.dev/case-studies/observability): from a bad number on a dashboard to the line that caused it
+- [Voice agent interruptions](https://www.srikhanth.dev/case-studies/voice-creation): what a bot says after someone cuts in
+- [Halving LLM prompt tokens](https://www.srikhanth.dev/case-studies/prompt-size): making a prompt smaller and proving that no rule was lost
+
+## Projects
+
+- Prompt Studio: a workbench for writing, testing and tracing voice agent prompts
+- [MedBot](https://medbot-v2-two.vercel.app): a medical assistant that answers with sources. Thinkfinity 2026 winner, built alone. [Source](https://github.com/Srikhanth0/Medbot_V2)
+
+## Profiles
+
+- [Resume (PDF)](https://www.srikhanth.dev/Srikhanth_M_Resume.pdf)
+- [LinkedIn](https://www.linkedin.com/in/srikhanth-m)
+- [GitHub](https://github.com/Srikhanth0)
+- [Credly](https://www.credly.com/users/srikhanth-m)

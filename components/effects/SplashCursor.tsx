@@ -100,7 +100,9 @@ export default function SplashCursor({
       COLOR  
     };
 
-    const { gl, ext } = getWebGLContext(canvas);  
+    let context: ReturnType<typeof getWebGLContext>;
+    try { context = getWebGLContext(canvas); } catch { return; } // no WebGL: skip the effect, keep the page
+    const { gl, ext } = context;
     if (!gl || !ext) return;
 
     if (!ext.supportLinearFiltering) {  
@@ -853,7 +855,7 @@ export default function SplashCursor({
     }
 
     function scaleByPixelRatio(input: number) {  
-      const pixelRatio = window.devicePixelRatio || 1;  
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 1); // the smoke is soft, retina pixels only cost time  
       return Math.floor(input * pixelRatio);  
     }
 
@@ -863,9 +865,24 @@ export default function SplashCursor({
     let lastUpdateTime = Date.now();  
     let colorUpdateTimer = 0.0;
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
+    let lastMove = 0;
+
+    // Runs only while there is smoke to show: it stops shortly after the pointer does.
+    function wake() {
+      lastMove = Date.now();
+      if (animationFrameId) return;
+      pointers[0].color = generateColor();
+      canvas!.style.visibility = 'visible';
+      animationFrameId = requestAnimationFrame(updateFrame);
+    }
 
     function updateFrame() {  
+      if (Date.now() - lastMove > 2500) {
+        animationFrameId = 0;
+        canvas!.style.visibility = 'hidden';
+        return;
+      }
       const dt = calcDeltaTime();  
       if (resizeCanvas()) initFramebuffers();  
       updateColors(dt);  
@@ -1150,11 +1167,14 @@ export default function SplashCursor({
       return { r: r * 0.15, g: g * 0.15, b: b * 0.15 };  
     }
 
+    // the card colours round the statue: orange, violet, yellow, blue, pink, green, cyan
+    const HUES = [0.03, 0.72, 0.13, 0.62, 0.92, 0.42, 0.53];
+    let hue = Math.floor(Math.random() * HUES.length);
     function generateColor(): ColorRGB {  
       if (!config.RAINBOW_MODE) {  
         return hexToRGB(config.COLOR!);  
       }  
-      const c = HSVtoRGB(Math.random(), 1.0, 1.0);  
+      const c = HSVtoRGB(HUES[(hue = (hue + 1) % HUES.length)], 1.0, 1.0);  
       c.r *= 0.15;  
       c.g *= 0.15;  
       c.b *= 0.15;  
@@ -1216,21 +1236,25 @@ export default function SplashCursor({
       const pointer = pointers[0];  
       const posX = scaleByPixelRatio(e.clientX);  
       const posY = scaleByPixelRatio(e.clientY);  
+      wake();
       updatePointerDownData(pointer, -1, posX, posY);  
       clickSplat(pointer);  
     };
 
     const handleMouseMove = (e: MouseEvent) => {  
+      if (!e.movementX && !e.movementY) return; // scrolling under a still pointer also fires this
       const pointer = pointers[0];  
       const posX = scaleByPixelRatio(e.clientX);  
       const posY = scaleByPixelRatio(e.clientY);  
-      const color = pointer.color;  
-      updatePointerMoveData(pointer, posX, posY, color);  
+      if (!animationFrameId) updatePointerDownData(pointer, -1, posX, posY);
+      wake();
+      updatePointerMoveData(pointer, posX, posY, pointer.color);  
     };
 
     const handleTouchStart = (e: TouchEvent) => {  
       const touches = e.targetTouches;  
       const pointer = pointers[0];  
+      wake();
       for (let i = 0; i < touches.length; i++) {  
         const posX = scaleByPixelRatio(touches[i].clientX);  
         const posY = scaleByPixelRatio(touches[i].clientY);  
@@ -1241,6 +1265,7 @@ export default function SplashCursor({
     const handleTouchMove = (e: TouchEvent) => {  
       const touches = e.targetTouches;  
       const pointer = pointers[0];  
+      wake();
       for (let i = 0; i < touches.length; i++) {  
         const posX = scaleByPixelRatio(touches[i].clientX);  
         const posY = scaleByPixelRatio(touches[i].clientY);  
@@ -1268,38 +1293,12 @@ export default function SplashCursor({
     window.addEventListener('touchend', handleTouchEnd);
     canvas.addEventListener('webglcontextlost', handleContextLost);
 
-    function handleFirstMouseMove(e: MouseEvent) {  
-      const pointer = pointers[0];  
-      const posX = scaleByPixelRatio(e.clientX);  
-      const posY = scaleByPixelRatio(e.clientY);  
-      const color = generateColor();  
-      updateFrame();  
-      updatePointerMoveData(pointer, posX, posY, color);  
-      document.body.removeEventListener('mousemove', handleFirstMouseMove);  
-    }  
-    document.body.addEventListener('mousemove', handleFirstMouseMove);
-
-    function handleFirstTouchStart(e: TouchEvent) {  
-      const touches = e.targetTouches;  
-      const pointer = pointers[0];  
-      for (let i = 0; i < touches.length; i++) {  
-        const posX = scaleByPixelRatio(touches[i].clientX);  
-        const posY = scaleByPixelRatio(touches[i].clientY);  
-        updateFrame();  
-        updatePointerDownData(pointer, touches[i].identifier, posX, posY);  
-      }  
-      document.body.removeEventListener('touchstart', handleFirstTouchStart);  
-    }  
-    document.body.addEventListener('touchstart', handleFirstTouchStart, { passive: true });
-
     return () => {
       window.removeEventListener('mousedown', handleMouseDown);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('touchstart', handleTouchStart);
       window.removeEventListener('touchmove', handleTouchMove);
       window.removeEventListener('touchend', handleTouchEnd);
-      document.body.removeEventListener('mousemove', handleFirstMouseMove);
-      document.body.removeEventListener('touchstart', handleFirstTouchStart);
       canvas.removeEventListener('webglcontextlost', handleContextLost);
       if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };  
@@ -1323,8 +1322,8 @@ export default function SplashCursor({
   ]);
 
   return (  
-    <div className="fixed top-0 left-0 z-50 pointer-events-none w-full h-full mix-blend-screen">  
-      <canvas ref={canvasRef} id="fluid" className="w-screen h-screen block"></canvas>  
+    <div className="fixed top-0 left-0 z-50 pointer-events-none w-full h-full">  
+      <canvas ref={canvasRef} id="fluid" className="invisible w-screen h-screen block"></canvas>  
     </div>  
   );  
 }

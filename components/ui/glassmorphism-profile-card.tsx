@@ -57,7 +57,7 @@ export default function Component({
 
       
       <div className="absolute inset-x-0 -bottom-10 mx-auto w-full z-0">
-        <div className="flex items-center justify-center gap-2 bg-transparent py-3 text-center text-base font-light text-black">
+        <div className="flex items-center justify-center gap-2 bg-transparent py-3 text-center text-base font-light text-white">
           <Zap className="h-4 w-4" /> {glowText}
         </div>
       </div>

@@ -1,0 +1,4 @@
+/** Facts for search engines, as schema.org data. `<` is escaped so no text can close the script tag. */
+export default function JsonLd({ data }: { data: object }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", ...data }).replace(/</g, "\\u003c") }} />;
+}

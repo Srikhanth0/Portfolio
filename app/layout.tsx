@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, Space_Grotesk, IBM_Plex_Mono, Rajdhani, Bebas_Neue, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import SiteNav from "@/components/nav/SiteNav";
+import { SITE_CONSTANTS } from "@/data/constants";
 import SplashCursorWrapper from "@/components/effects/SplashCursorWrapper";
 
 const barlowCondensed = Barlow_Condensed({ 
@@ -39,43 +41,35 @@ const bebasNeue = Bebas_Neue({
   preload: false,
 });
 
+// the reading font, on screen from the first paint
 const manrope = Manrope({
-  weight: ["200", "300", "400", "500", "600", "700", "800"],
   subsets: ["latin"],
   variable: "--font-manrope",
-  preload: false,
 });
 
+// Newsreader at its largest optical size only (the one the headings use): 272 KB of font files became a fraction
+const newsreader = localFont({
+  src: [
+    { path: "./fonts/newsreader-roman.woff2", weight: "400 500", style: "normal" },
+    { path: "./fonts/newsreader-italic.woff2", weight: "400", style: "italic" },
+  ],
+  variable: "--font-newsreader",
+});
+
+const title = "Srikhanth | AI engineer for LLM voice agents and evaluation";
+const description = "AI engineer in Chennai building LLM voice agents in ten languages, and the evaluations that prove they behave. Case studies, Prompt Studio and MedBot.";
+const image = { url: "/hero/og.jpg", width: 1200, height: 630, alt: "A stone statue of Srikhanth looking up, with colourful cards of the work circling above the face" };
+
 export const metadata: Metadata = {
-  title: "Srikhanth | B.Tech AI & DS Undergraduate | AI/ML Developer Portfolio",
-  description: "Portfolio of Srikhanth — B.Tech AI & DS Undergraduate at SREC. AI/ML Developer, Intern at Rasa.ai & Betasoft, Open Source Contributor, and GSoC Aspirant.",
-  keywords: ["Srikhanth portfolio", "Srikhanth", "AI Developer", "Machine Learning", "SREC", "Data Science", "Rasa.ai", "Betasoft"],
-  authors: [{ name: "Srikhanth" }],
-  openGraph: {
-    title: "Srikhanth | B.Tech AI & DS Undergraduate | AI/ML Developer Portfolio",
-    description: "Portfolio of Srikhanth — AI/ML Developer, Intern at Rasa.ai & Betasoft, Open Source Contributor, and GSoC Aspirant.",
-    url: "https://srikhanth.dev",
-    siteName: "Srikhanth Portfolio",
-    images: [
-      {
-        url: "https://srikhanth.dev/FOOTER/Srikhanth.webp",
-        width: 800,
-        height: 800,
-        alt: "Srikhanth - AI/ML Developer",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Srikhanth | AI/ML Developer Portfolio",
-    description: "Portfolio of Srikhanth — AI/ML Developer, Intern at Rasa.ai & Betasoft.",
-    images: ["https://srikhanth.dev/FOOTER/Srikhanth.webp"],
-  },
-  alternates: {
-    canonical: "https://srikhanth.dev",
-  },
+  metadataBase: new URL(SITE_CONSTANTS.url),
+  title,
+  description,
+  authors: [{ name: "Srikhanth", url: SITE_CONSTANTS.url }],
+  creator: "Srikhanth",
+  alternates: { canonical: "/" },
+  openGraph: { title, description, url: "/", siteName: "Srikhanth", images: [image], locale: "en_US", type: "website" },
+  twitter: { card: "summary_large_image", title, description, images: [image] },
+  robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } },
 };
 
 export default function RootLayout({
@@ -83,44 +77,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    "mainEntity": {
-      "@type": "Person",
-      name: "Srikhanth",
-      jobTitle: "AI & DS Engineer",
-      url: "https://srikhanth.dev",
-      sameAs: [
-        "https://www.linkedin.com/in/srikhanth-m",
-        "https://github.com/Srikhanth0",
-        "https://leetcode.com/u/srikhanth"
-      ],
-      alumniOf: {
-        "@type": "CollegeOrUniversity",
-        name: "SREC"
-      },
-      worksFor: [
-        {
-          "@type": "Organization",
-          name: "Rasa.ai"
-        },
-        {
-          "@type": "Organization",
-          name: "Betasoft"
-        }
-      ]
-    }
-  };
-
   return (
-    <html lang="en" className={`${barlowCondensed.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable} ${rajdhani.variable} ${bebasNeue.variable} ${manrope.variable}`} suppressHydrationWarning>
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </head>
+    <html lang="en" className={`${barlowCondensed.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable} ${rajdhani.variable} ${bebasNeue.variable} ${manrope.variable} ${newsreader.variable}`} suppressHydrationWarning>
       <body className="antialiased bg-[#121212] text-white font-light tracking-wide overflow-x-hidden min-h-screen" suppressHydrationWarning>
         <SplashCursorWrapper />
         <SiteNav />

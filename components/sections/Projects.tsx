@@ -1,5 +1,7 @@
 "use client";
 
+import MedBot from "@/components/sections/MedBot";
+import PromptStudio from "@/components/sections/PromptStudio";
 import { TestimonialCarousel } from "@/components/ui/profile-card-testimonial-carousel";
 
 export default function ProjectsSection() {
@@ -10,6 +12,8 @@ export default function ProjectsSection() {
       </h2>
       
       <div className="w-full max-w-[1440px] mx-auto">
+        <PromptStudio />
+        <MedBot />
         {/* We reuse the TestimonialCarousel adapted for Projects */}
         <TestimonialCarousel />
       </div>

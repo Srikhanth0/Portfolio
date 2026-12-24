@@ -3,6 +3,8 @@ export interface Experience {
   role: string;
   period: string;
   description: string;
+  facts: { value: string; label: string }[];
+  skills: string[];
   imageSrc: string;
   ctaLabel: string;
   ctaHref: string;
@@ -27,4 +29,5 @@ export interface Certificate {
   imageSrc: string;
   href: string;
   tag: string;
+  wide?: boolean;
 }

@@ -1,78 +1,65 @@
-"use client";
-
-import ShinyText from "@/components/ui/ShinyText";
+import HeroScene from "@/components/ui/hero-scene";
 import SideRays from "@/components/ui/SideRays";
-import { useDevice } from "@/hooks/useDevice";
 import { SITE_CONSTANTS } from "@/data/constants";
-import UnicornScene from "unicornstudio-react/next";
+
+const WAVE = [0.45, 0.8, 1, 0.6, 0.9, 0.5];
+const VOICES = ["elevenlabs", "deepgram", "googlegemini"];
+const ISSUERS = ["googlecloud", "openai", "amazonaws"];
+const STAR = "M0-15C1-4 3-1.6 13 0C3 1.6 1 4 0 15C-1 4-3 1.6-13 0C-3-1.6-1-4 0-15Z";
+
+const Logos = ({ names }: { names: string[] }) => (
+  <span className="hero-logos" aria-hidden="true">
+    {names.map((name) => <i key={name}><svg><use href={`/skills-logo/sprite.svg#${name}`} /></svg></i>)}
+  </span>
+);
 
 export default function HeroSection() {
-  const { isMobile } = useDevice();
   return (
-    <section id="home" className="relative w-full min-h-screen flex items-center justify-center pt-24 pb-12 px-[clamp(16px,3vw,48px)] overflow-hidden">
-      {/* Background Rays */}
-      <div className="absolute top-0 left-0 w-full md:w-1/2 h-full z-0 pointer-events-none opacity-80 mix-blend-screen">
-        <SideRays
-          speed={2.5}
-          rayColor1="#EAB308"
-          rayColor2="#96c8ff"
-          intensity={2}
-          spread={2}
-          origin="top-left"
-          tilt={0}
-          saturation={1.5}
-          blend={0.75}
-          falloff={1.6}
-          opacity={isMobile ? 0.5 : 1.0}
-        />
+    <section id="home" className="hero">
+      <div className="hero-rays">
+        <SideRays speed={1.6} rayColor1="#ffffff" rayColor2="#c9c9c9" intensity={2.4} spread={1.7} origin="top-right" saturation={0} blend={0.6} falloff={1.5} />
       </div>
 
-      <div className="w-full max-w-[1440px] mx-auto flex flex-col md:flex-row items-center justify-between z-10 gap-12">
-        {/* Left Column: Typography */}
-        <div className="flex-1 flex flex-col justify-center items-start text-left max-w-2xl translate-y-6 md:translate-y-12">
-          <p className="text-white font-light tracking-[0.15em] text-3xl md:text-4xl uppercase mb-4" style={{ fontFamily: 'var(--font-greeting)' }}>
-            HEY THERE !!!
-          </p>
-
-          <h1 className="text-white leading-[0.9] m-0 mb-6 uppercase" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(3.5rem, 8vw, 6rem)', fontWeight: 900 }}>
-            <span className="block mb-[-0.1em]">I'M</span>
-            <div className="relative w-full max-w-[700px] h-[70px] sm:h-[100px] md:h-[180px] mt-2 mb-4 md:mb-8 flex items-center justify-start overflow-visible">
-              <ShinyText
-                text="SRIKHANTH"
-                speed={2.5}
-                delay={0}
-                color="#b5b5b5"
-                shineColor="#ffffff"
-                spread={120}
-                direction="left"
-                yoyo={false}
-                pauseOnHover={false}
-                className="text-[60px] sm:text-[90px] md:text-[140px] leading-none"
-              />
-            </div>
-          </h1>
-
-          <p className="text-white/90 font-normal text-sm md:text-base max-w-[600px] mb-10 leading-relaxed" style={{ fontFamily: 'var(--font-nav)' }}>
-            AI Engineer crafting intelligent systems through Machine Learning, Python, and DevOps. Turning ideas into scalable products across healthcare, geospatial intelligence, and immersive technologies.
-          </p>
-
-          <a href={SITE_CONSTANTS.resumeUrl} target="_blank" rel="noopener noreferrer" className="bg-white text-[#121212] rounded-full px-8 py-3.5 font-bold uppercase tracking-wider text-sm md:text-base hover:bg-gray-200 hover:scale-105 transition-all duration-300 inline-block">
-            RESUME
-          </a>
+      <div className="hero-copy">
+        <h1>
+          <span className="hero-name">Srikhanth</span>{" "}
+          <span className="hero-line">gives machines a voice.</span>
+        </h1>
+        <p>AI engineer building LLM voice agents in ten languages, on a platform that handles 400K to 600K calls a week.</p>
+        <div className="hero-actions">
+          <a href="#case-studies" className="hero-primary">Read the case studies</a>
+          <a href={SITE_CONSTANTS.resumeUrl} target="_blank" rel="noopener noreferrer" className="hero-secondary">Resume</a>
         </div>
+      </div>
 
-        {/* Right Column: Unicorn Studio 3D Scene */}
-        {!isMobile && (
-          <div className="flex-1 w-[90%] md:w-[85%] flex justify-center md:justify-end items-center h-[320px] md:h-[460px] relative translate-y-6 md:translate-y-12">
-            <div className="w-full h-full rounded-[24px] overflow-hidden relative shadow-2xl bg-white/5 backdrop-blur-sm border border-black/10 z-10 flex items-center justify-center">
-              <UnicornScene 
-                projectId="ZYBuX9W4qjZR1Q5kGifI" 
-                width="100%" 
-                height="100%"
-              />
-            </div>
-          </div>
-        )}
+      <svg className="hero-wires" viewBox="0 0 1440 981" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d="M214 480C214 560 262 640 420 662" />
+        <path pathLength="1" d="M1224 590C1224 640 1180 672 1068 682" />
+      </svg>
+
+      <div className="hero-stage">
+        <HeroScene className="hero-scene" alt="A statue of Srikhanth in a lapis suit with gold seams, looking up into the light while cards of the work circle above the face" />
+      </div>
+
+      <div className="hero-corners">
+        <p className="hero-note hero-note-top">AI engineer<br />in Chennai, India</p>
+        <a href="#case-studies" className="hero-card hero-card-left">
+          <span className="hero-wave" aria-hidden="true">{WAVE.map((h, i) => <i key={i} style={{ height: `${h * 100}%`, animationDelay: `${i * -0.37}s` }} />)}</span>
+          <b>From call script to live agent</b>
+          <span>First draft to production in one week</span>
+        </a>
+        <a href="#skills" className="hero-card hero-card-right">
+          <Logos names={VOICES} />
+          <b>Ten languages, one voice</b>
+          <span>It can switch in the middle of a call</span>
+        </a>
+        <svg className="hero-badge" viewBox="-50 -50 100 100" aria-hidden="true">
+          <defs><path id="hero-badge-arc" d="M0-37a37 37 0 1 1-.01 0" /></defs>
+          <g><text textLength="228"><textPath href="#hero-badge-arc">Voice agents, evaluation, prompts, </textPath></text></g>
+          <path d={STAR} />
+        </svg>
+        <a href="#certificates" className="hero-note hero-note-left">14 certificates from Google,<br />OpenAI, AWS and more<Logos names={ISSUERS} /></a>
+        <p className="hero-note hero-note-right"><svg viewBox="-15 -16 30 32" aria-hidden="true"><path d={STAR} /></svg>Fewer mistakes.<br />Better calls.</p>
       </div>
     </section>
   );
