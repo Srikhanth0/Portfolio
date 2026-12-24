@@ -5,10 +5,12 @@ import dynamic from 'next/dynamic';
 const CardStack = dynamic(() => import("@/components/ui/card-stack").then(mod => mod.CardStack), {
   ssr: false,
 });
+import { SITE_CONSTANTS } from "@/data/constants";
 import { certificatesData } from "@/data/certificates";
+import type { Certificate } from "@/types";
 import { useDevice } from "@/hooks/useDevice";
 import Link from "next/link";
-import { ExternalLink, Award } from "lucide-react";
+import { Award } from "lucide-react";
 
 export default function CertificatesSection() {
   const { isMobile, isTablet } = useDevice();
@@ -25,13 +27,26 @@ export default function CertificatesSection() {
       <div className="w-full max-w-[1440px] mx-auto z-10">
         <CardStack
           items={certificatesData}
-          initialIndex={2}
+          initialIndex={0}
           maxVisible={5}
           cardWidth={cardWidth}
           cardHeight={cardHeight}
           spreadDeg={spreadDeg}
           autoAdvance={false}
           showDots={true}
+          renderCard={(item) => {
+            const { wide, issuer } = item as Certificate;
+            return (
+              <div className={`flex h-full w-full bg-[#1E1E1E] text-white ${wide ? "flex-col gap-3 p-4" : "items-center gap-4 p-5 md:gap-5 md:p-6"}`}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- small local badge */}
+                <img src={item.imageSrc} alt="" draggable={false} className={wide ? "min-h-0 flex-1 rounded-md bg-white object-contain" : "w-[42%] shrink-0 object-contain"} />
+                <div className="min-w-0">
+                  <p className="text-base md:text-lg font-semibold leading-snug tracking-normal">{item.title}</p>
+                  <p className="mt-1 text-sm font-normal tracking-normal text-white/70">{issuer}</p>
+                </div>
+              </div>
+            );
+          }}
           className="mx-auto"
         />
       </div>
@@ -39,20 +54,22 @@ export default function CertificatesSection() {
       {/* CTA Buttons */}
       <div className="flex flex-col sm:flex-row gap-4 mt-12 z-10">
         <Link
-          href="https://www.credly.com/users/srikhanth-m"
+          href={SITE_CONSTANTS.socials.credly}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-2 px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-full font-light text-base transition-all hover:scale-105 shadow-lg shadow-purple-600/30"
+          className="flex items-center justify-center gap-2 px-6 py-3 bg-white hover:bg-gray-200 text-black rounded-full font-semibold text-base tracking-normal transition-colors"
         >
           <Award className="w-4 h-4" />
-          View Credly Certifications
+          Verify on Credly
         </Link>
         <Link
-          href="#certificates"
-          className="flex items-center gap-2 px-6 py-3 bg-white/10 hover:bg-white/20 text-white rounded-full font-light text-base transition-all hover:scale-105 border border-white/20"
+          href={SITE_CONSTANTS.socials.googleSkills}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-center gap-2 px-6 py-3 ring-1 ring-inset ring-white/40 hover:bg-white hover:text-black text-white rounded-full font-semibold text-base tracking-normal transition-colors"
         >
-          <ExternalLink className="w-4 h-4" />
-          View Certificates
+          <Award className="w-4 h-4" />
+          Google Skills profile
         </Link>
       </div>
     </section>

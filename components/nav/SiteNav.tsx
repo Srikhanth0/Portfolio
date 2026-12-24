@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 
 const items = [
@@ -8,14 +9,24 @@ const items = [
   { id: "about", label: "ABOUT", href: "#about" },
   { id: "experience", label: "EXPERIENCE", href: "#experience" },
   { id: "projects", label: "PROJECTS", href: "#projects" },
+  { id: "case-studies", label: "CASE STUDIES", href: "#case-studies" },
   { id: "skills", label: "SKILLS", href: "#skills" },
   { id: "certificates", label: "CERTIFICATES", href: "#certificates" },
   { id: "contact", label: "CONTACT", href: "#contact" },
 ];
 
 export default function SiteNav() {
-  const [activeSection, setActiveSection] = useState("home");
+  const [scrolledTo, setActiveSection] = useState("home");
+  const onHome = usePathname() === "/";
+  const activeSection = onHome ? scrolledTo : "case-studies";
   const isClickingRef = useRef(false);
+  const bar = useRef<HTMLElement>(null);
+
+  // On a phone the bar is wider than the screen: keep the current section in view.
+  useEffect(() => {
+    const nav = bar.current!, link = nav.querySelector<HTMLElement>('[aria-current="true"]');
+    if (link) nav.scrollTo({ left: link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2, behavior: "smooth" });
+  }, [activeSection]);
 
   useEffect(() => {
     // Setup Intersection Observer for perfect section tracking
@@ -46,15 +57,14 @@ export default function SiteNav() {
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [onHome]);
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>, id: string) => {
-    e.preventDefault();
-    isClickingRef.current = true;
-    setActiveSection(id);
-    
     const element = document.getElementById(id);
     if (element) {
+      e.preventDefault();
+      isClickingRef.current = true;
+      setActiveSection(id);
       window.scrollTo({
         top: element.offsetTop,
         behavior: "smooth",
@@ -68,9 +78,11 @@ export default function SiteNav() {
   };
 
   return (
-    <div className="fixed top-8 left-0 right-0 z-50 flex justify-center w-full pointer-events-auto px-4 md:px-0">
-      <nav 
-        className="relative flex items-center bg-white rounded-full p-1.5 md:p-2 shadow-2xl max-w-full overflow-x-auto hide-scrollbar"
+    <div className="fixed top-4 md:top-6 left-0 right-0 z-50 flex justify-center w-full pointer-events-none px-4">
+      <nav
+        ref={bar}
+        aria-label="Sections"
+        className="pointer-events-auto relative flex items-center bg-white rounded-full p-1 shadow-2xl max-w-full overflow-x-auto hide-scrollbar"
         style={{ fontFamily: 'var(--font-heading)' }}
       >
         {items.map((item) => {
@@ -78,9 +90,10 @@ export default function SiteNav() {
           return (
             <a
               key={item.id}
-              href={item.href}
+              href={`/${item.href}`}
+              aria-current={isActive ? "true" : undefined}
               onClick={(e) => handleClick(e, item.id)}
-              className={`relative z-10 flex items-center justify-center whitespace-nowrap px-4 py-3 text-[13px] md:px-6 md:py-3.5 lg:px-8 md:text-sm lg:text-base font-bold tracking-widest uppercase transition-colors duration-300 ${
+              className={`relative z-10 flex items-center justify-center whitespace-nowrap min-h-11 md:min-h-9 px-3.5 md:px-4 text-[13px] md:text-sm font-bold tracking-wider uppercase transition-colors duration-300 ${
                 isActive ? "text-white" : "text-black hover:text-black/80"
               }`}
             >

@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useEffect, useState } from 'react';
+import { whenIdle } from "@/lib/when-idle";
 import { Renderer, Program, Triangle, Mesh } from 'ogl';
 
 type Origin = 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left';
@@ -60,10 +61,13 @@ const SideRays = ({
   useEffect(() => {
     if (!containerRef.current) return;
 
+    let cancel = () => {};
     observerRef.current = new IntersectionObserver(
       entries => {
         const entry = entries[0];
-        setIsVisible(entry.isIntersecting);
+        cancel();
+        if (entry.isIntersecting) cancel = whenIdle(() => setIsVisible(true));
+        else setIsVisible(false);
       },
       { threshold: 0.1 }
     );
@@ -71,6 +75,7 @@ const SideRays = ({
     observerRef.current.observe(containerRef.current);
 
     return () => {
+      cancel();
       if (observerRef.current) {
         observerRef.current.disconnect();
         observerRef.current = null;
@@ -94,7 +99,7 @@ const SideRays = ({
       if (!containerRef.current) return;
 
       const renderer = new Renderer({
-        dpr: Math.min(window.devicePixelRatio, 2),
+        dpr: 0.6, // soft light needs no sharp pixels
         alpha: true
       });
       rendererRef.current = renderer;
@@ -201,7 +206,7 @@ void main() {
 
       const updateSize = () => {
         if (!containerRef.current || !renderer) return;
-        renderer.dpr = Math.min(window.devicePixelRatio, 2);
+        renderer.dpr = 0.6;
         const { clientWidth: w, clientHeight: h } = containerRef.current;
         renderer.setSize(w, h);
         uniforms.iResolution.value = [w * renderer.dpr, h * renderer.dpr];
