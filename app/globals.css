@@ -238,6 +238,28 @@ html {
 .mb-links a:first-child, .mb-links a:hover { background: #fff; color: #000; }
 .ps button:focus-visible, .mb button:focus-visible, .mb a:focus-visible, .xp a:focus-visible, .cs-lead:focus-visible, .cs-list a:focus-visible, .cs-page a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 
+/* About: two boxes of one size and one grey, the grey of the Spline floor */
+.ab { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(16px, 2vw, 28px); width: 100%; max-width: 1240px; color: #fff; letter-spacing: 0; }
+.ab-text, .ab-scene { border-radius: 32px; background: #2b2b2b; }
+.ab-text { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(28px, 3vw, 44px); padding: clamp(24px, 3.4vw, 48px); }
+.ab-text > p { max-width: 15em; font-family: var(--font-newsreader), serif; font-size: clamp(1.9rem, 3.3vw, 3rem); font-weight: 500; line-height: 1.06; letter-spacing: -.035em; text-wrap: balance; }
+.ab-text dl > div { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid #454545; }
+.ab-text dl > div:last-child { padding-bottom: 0; }
+.ab-text dt { font-size: 1rem; font-weight: 600; line-height: 1.5; }
+.ab-text dd { font-size: 1rem; font-weight: 400; line-height: 1.5; color: #d0d0d0; }
+.ab-scene { position: relative; min-height: 540px; overflow: hidden; }
+/* The scene's icons sit right of its centre: a wider frame, pulled left, puts them in the middle of the box */
+.ab-scene iframe { position: absolute; top: 0; right: 0; width: calc(100% + 150px); height: 100%; border: 0; }
+@media (max-width: 1100px) {
+  .ab { grid-template-columns: minmax(0, 1fr); }
+  .ab-text > p { max-width: 20em; }
+}
+@media (max-width: 767px) {
+  .ab-text { border-radius: 24px; }
+  .ab-text dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .ab-scene { display: none; }
+}
+
 /* Experience: three columns that use the whole width */
 .xp { width: 100%; max-width: 1240px; color: #fff; letter-spacing: 0; }
 .xp > li { display: grid; grid-template-columns: 240px minmax(0, 1fr) 300px; gap: clamp(20px, 3.4vw, 52px); padding: clamp(28px, 3.4vw, 44px) 0; border-top: 1px solid #333; }

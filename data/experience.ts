@@ -24,9 +24,9 @@ export const experienceData: Experience[] = [
     ctaHref: "https://drive.google.com/file/d/1JfeQ-kzzzjG1Xh1-wfCOH6oXlgCBQPhE/view?usp=sharing"
   },
   {
-    company: "Rasa.AI",
+    company: "Rasa.AI Labs",
     role: "AI/ML Intern",
-    period: "2024",
+    period: "Jul 2025 – Aug 2025",
     description: "Developed a Medical Assistant powered by Gemini APIs and Retrieval-Augmented Generation (RAG) pipelines for intelligent healthcare assistance. Integrated ECG interpretation models using Hugging Face, implemented prescription understanding workflows, and designed interactive 3D physical training experiences to improve healthcare learning and user engagement.",
     facts: [],
     skills: ["Gemini API", "RAG", "Hugging Face", "3D training"],

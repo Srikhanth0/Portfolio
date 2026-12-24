@@ -42,7 +42,7 @@ export default function HeroSection() {
       </div>
 
       <div className="hero-corners">
-        <p className="hero-note hero-note-top">AI engineer<br />in Chennai, India</p>
+        <p className="hero-note hero-note-top">AI engineer<br />in India</p>
         <a href="#case-studies" className="hero-card hero-card-left">
           <span className="hero-wave" aria-hidden="true">{WAVE.map((h, i) => <i key={i} style={{ height: `${h * 100}%`, animationDelay: `${i * -0.37}s` }} />)}</span>
           <b>From call script to live agent</b>

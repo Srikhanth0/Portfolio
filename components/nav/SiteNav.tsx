@@ -93,7 +93,7 @@ export default function SiteNav() {
               href={`/${item.href}`}
               aria-current={isActive ? "true" : undefined}
               onClick={(e) => handleClick(e, item.id)}
-              className={`relative z-10 flex items-center justify-center whitespace-nowrap min-h-11 md:min-h-9 px-3.5 text-[13px] md:text-sm font-bold tracking-wider uppercase transition-colors duration-300 ${
+              className={`relative z-10 flex items-center justify-center whitespace-nowrap min-h-11 md:min-h-9 px-3.5 md:px-4 text-[13px] md:text-sm font-bold tracking-wider uppercase transition-colors duration-300 ${
                 isActive ? "text-white" : "text-black hover:text-black/80"
               }`}
             >
