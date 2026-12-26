@@ -4,6 +4,8 @@ import localFont from "next/font/local";
 import "./globals.css";
 import SiteNav from "@/components/nav/SiteNav";
 import { SITE_CONSTANTS } from "@/data/constants";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import SplashCursorWrapper from "@/components/effects/SplashCursorWrapper";
 
 const barlowCondensed = Barlow_Condensed({ 
@@ -83,6 +85,8 @@ export default function RootLayout({
         <SplashCursorWrapper />
         <SiteNav />
         {children}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
